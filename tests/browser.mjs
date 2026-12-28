@@ -12,10 +12,13 @@ async function capture(page, name) {
   await page.evaluate(() => document.fonts.ready);
   assert.equal(await page.evaluate(() =>
     document.documentElement.scrollWidth <= innerWidth), true, name + ' overflows');
+  const minWidth = await page.locator('#presets i').evaluateAll(tiles =>
+    Math.min(...tiles.map(tile => tile.getBoundingClientRect().width)));
+  assert.ok(minWidth >= 40, name + ' preset swatches are too small');
   await page.screenshot({ path: 'screenshots/' + name + '.png', fullPage: true });
   // Also make small image previews available to text-only CI log clients.
   if (process.env.GITHUB_ACTIONS) {
-    const preview = await page.screenshot({ type: 'jpeg', quality: 52, fullPage: true });
+    const preview = await page.screenshot({ type: 'jpeg', quality: 81, fullPage: true });
     console.log('::group::Preview ' + name);
     console.log('LUMA_' + name + '=' + preview.toString('base64'));
     console.log('::endgroup::');

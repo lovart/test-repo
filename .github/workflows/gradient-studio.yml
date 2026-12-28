@@ -36,6 +36,14 @@ jobs:
         run: npm run build
       - name: Run unit tests
         run: npm test
+      - name: Provide Chinese fonts for Chrome screenshots
+        run: |
+          if [ -z "$(fc-list :lang=zh family)" ]; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends fonts-noto-cjk
+          fi
+          test -n "$(fc-list :lang=zh family)"
+          fc-match "sans:lang=zh-cn"
       - name: Start local server and check desktop and mobile layouts
         run: |
           google-chrome --version

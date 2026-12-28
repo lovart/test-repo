@@ -16,13 +16,6 @@ async function capture(page, name) {
     Math.min(...tiles.map(tile => tile.getBoundingClientRect().width)));
   assert.ok(minWidth >= 40, name + ' preset swatches are too small');
   await page.screenshot({ path: 'screenshots/' + name + '.png', fullPage: true });
-  // Also make small image previews available to text-only CI log clients.
-  if (process.env.GITHUB_ACTIONS) {
-    const preview = await page.screenshot({ type: 'jpeg', quality: 81, fullPage: true });
-    console.log('::group::Preview ' + name);
-    console.log('LUMA_' + name + '=' + preview.toString('base64'));
-    console.log('::endgroup::');
-  }
 }
 
 function monitor(page) {

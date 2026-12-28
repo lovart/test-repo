@@ -2,9 +2,15 @@
 
 一个三色渐变编辑器。选择预设或输入 6 位 HEX 色值，调节方向和中间色位置，然后复制 CSS 或导出 1500 × 1000 的 SVG。预览中的辅助线不会写入图形。
 
+![Luma 桌面版，暮光预设](docs/desktop.jpg)
+
+[查看手机布局截图](docs/mobile.jpg) · [查看自动化测试记录](https://github.com/lovart/test-repo/actions?query=branch%3Atest%2Fgradient-studio)
+
 ## 快速体验
 
 打开这个测试分支在 GitHub Actions 中最近一次通过的 **Gradient Studio checks**，下载 **gradient-studio**，解压后用浏览器打开 `dist/index.html`。同一压缩包的 `screenshots` 目录中有桌面和手机宽度下的截图。构建产物可以离线使用，浏览器限制剪贴板权限时可以手动复制已选中的 CSS。
+
+在画布中拖动两端的圆点可以旋转方向，拖动中间圆点可以移动中间色。也可以使用下方的滑块和键盘方向键。点击画布右上角的按钮可以隐藏辅助线。
 
 ## 在 Windows 或其他系统上运行
 

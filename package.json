@@ -1,0 +1,20 @@
+{
+  "name": "gradient-studio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node scripts/build.mjs",
+    "start": "node scripts/server.mjs",
+    "test": "node --test tests/gradient.test.mjs",
+    "test:browser": "node tests/browser.mjs",
+    "check": "npm run build && npm test && npm run test:browser"
+  },
+  "devDependencies": {
+    "playwright-core": "1.65.0",
+    "typescript": "5.9.3"
+  }
+}

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Luma · 渐变编辑器</title>
+  <link rel="icon" href="data:,">
+  <style>/* CSS */</style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+        <g transform="rotate(36 17 17)">
+          <rect x="3" y="9" width="9" height="22" rx="4.5" fill="#FF825D"/>
+          <rect x="12" y="2" width="10" height="30" rx="5" fill="#B695FB"/>
+          <rect x="22" y="3" width="9" height="22" rx="4.5" fill="#5756E9"/>
+        </g>
+      </svg>
+      <h1>Luma</h1>
+      <span>渐变编辑器</span>
+    </div>
+    <div class="actions">
+      <button id="reset" class="quiet" aria-label="重置" title="重置">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2.4 7M3 4v7h7"/></svg><span>重置</span>
+      </button>
+      <button id="download" class="dark">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>导出 SVG
+      </button>
+    </div>
+  </header>
+  <main>
+    <section class="canvas" aria-label="渐变预览">
+      <div id="preview">
+        <div class="badge"><span id="name"></span><span id="angle-badge"></span></div>
+        <button id="guide" aria-pressed="true" aria-label="方向辅助线" title="方向辅助线">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="18" r="3"/><circle cx="18" cy="6" r="3"/><path d="m8 16 8-8"/></svg>
+        </button>
+        <div id="axis" aria-hidden="true"><i></i><i></i><i></i></div>
+      </div>
+      <div class="caption"><span>线性渐变</span><span>1500 × 1000 SVG</span></div>
+    </section>
+    <section class="settings" aria-label="渐变参数">
+      <h2>配色预设</h2>
+      <div id="presets"></div>
+      <div class="line">
+        <h2>色标</h2>
+        <button id="reverse" class="quiet">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16l-4-4m4 12H4l4 4"/></svg>反转
+        </button>
+      </div>
+      <div id="colors"></div>
+      <template id="swatch">
+        <div class="swatch">
+          <input type="color">
+          <input type="text" maxlength="7" spellcheck="false" autocomplete="off" autocapitalize="characters">
+          <span></span>
+        </div>
+      </template>
+      <div class="controls">
+        <div class="line"><label for="angle">角度</label><output for="angle" id="angle-value"></output></div>
+        <input id="angle" type="range" min="0" max="360">
+        <div class="line"><label for="mid">中间色位置</label><output for="mid" id="mid-value"></output></div>
+        <input id="mid" type="range" min="1" max="99">
+      </div>
+    </section>
+    <section class="code" aria-label="CSS 代码">
+      <code id="css"></code>
+      <button id="copy">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2"/></svg>复制 CSS
+      </button>
+    </section>
+  </main>
+  <div id="notice" role="status" aria-live="polite"></div>
+  <script type="module">
+    /* JS */
+    startStudio();
+  </script>
+</body>
+</html>

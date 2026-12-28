@@ -135,6 +135,37 @@ export function startStudio() {
     mid.style.setProperty('--track', gradientCss({ ...state, angle: 90 }));
   }
 
+  // The two end handles adjust direction. The middle handle moves along
+  // the existing axis. The native sliders provide the same keyboard actions.
+  line.querySelectorAll('i').forEach((handle, index) => {
+    handle.title = index === 1 ? '拖动调整中间色位置' : '拖动调整角度';
+    handle.onpointerdown = event => {
+      if (!event.isPrimary || event.button !== 0) return;
+      const box = preview.getBoundingClientRect();
+      const start = handle.getBoundingClientRect();
+      const grabX = event.clientX - start.left - start.width / 2;
+      const grabY = event.clientY - start.top - start.height / 2;
+      const length = line.offsetWidth;
+      handle.setPointerCapture(event.pointerId);
+      handle.onpointermove = move => {
+        if (move.pointerId !== event.pointerId) return;
+        const dx = move.clientX - grabX - box.left - box.width / 2;
+        const dy = move.clientY - grabY - box.top - box.height / 2;
+        if (index === 1) {
+          const rad = state.angle * Math.PI / 180;
+          const position = 50 + 100 * (dx * Math.sin(rad) - dy * Math.cos(rad)) / length;
+          state.mid = Math.min(99, Math.max(1, Math.round(position)));
+        } else {
+          if (Math.hypot(dx, dy) < 4) return;
+          const bearing = Math.round(Math.atan2(dx, -dy) * 180 / Math.PI);
+          state.angle = (bearing + (index === 0 ? 180 : 0) + 360) % 360;
+        }
+        render();
+      };
+      handle.onlostpointercapture = () => { handle.onpointermove = null; };
+    };
+  });
+
   angle.oninput = () => { state.angle = angle.valueAsNumber; render(); };
   mid.oninput = () => { state.mid = mid.valueAsNumber; render(); };
   guide.onclick = () => {

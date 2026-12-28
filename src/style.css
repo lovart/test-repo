@@ -40,7 +40,7 @@ main {
 #preview { position: relative; border-radius: 24px; overflow: hidden; aspect-ratio: 3 / 2; }
 .badge, #guide {
   position: absolute; top: 18px; z-index: 1; border-radius: 22px;
-  color: white; backdrop-filter: blur(15px); background: #16132252; border: 1px solid #ffffff47;
+  color: white; backdrop-filter: blur(15px); background: #16132282; border: 1px solid #ffffff47;
 }
 .badge { left: 18px; display: flex; align-items: center; padding: 9px 15px; font-size: 13px; gap: 11px; }
 #angle-badge { border-left: 1px solid #ffffff70; padding-left: 11px; font-variant-numeric: tabular-nums; }
@@ -52,11 +52,13 @@ main {
   box-shadow: 0 0 2px #1b125033; transform: translate(-50%, -50%) rotate(var(--rotation));
 }
 #axis i {
+  pointer-events: auto; touch-action: none; cursor: grab;
   position: absolute; top: 50%; left: 0; width: clamp(21px, 2.2vw, 31px); aspect-ratio: 1;
   transform: translate(-50%, -50%); border-radius: 50%; border: 3px solid white;
   box-shadow: 0 2px 7px #25123827, inset 0 0 1px #30205033;
 }
-#axis i:nth-child(2) { left: var(--mid); }
+#axis i:active { cursor: grabbing; }
+#axis i:nth-child(2) { left: var(--mid); z-index: 1; }
 #axis i:last-child { left: 100%; }
 .caption { color: var(--muted); font-size: 12px; margin: 12px 2px 0; font-variant-numeric: tabular-nums; }
 .settings { grid-area: settings; }
@@ -99,7 +101,7 @@ input[type=range]::-moz-range-thumb { background: white; width: 20px; height: 20
   grid-area: code; min-width: 0; gap: 16px; background: #f0f0f1;
   border-radius: 16px; padding: 16px 16px 16px 20px;
 }
-code { font: 13px/1.65 var(--mono); color: #464955; overflow-wrap: anywhere; user-select: all; }
+code { font: 13px/1.65 var(--mono); color: #464955; overflow-wrap: anywhere; text-wrap: balance; user-select: all; }
 #copy { flex: none; font-size: 13px; background: white; box-shadow: 0 1px 3px #18182012; min-height: 38px; }
 #copy:hover { box-shadow: 0 1px 5px #18182029; }
 #notice {

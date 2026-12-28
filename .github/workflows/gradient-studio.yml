@@ -36,6 +36,15 @@ jobs:
         run: npm run build
       - name: Run unit tests
         run: npm test
+      - name: Check the npm start command
+        run: |
+          setsid npm start &
+          app_pid=$!
+          trap 'kill -TERM -- "-$app_pid" 2>/dev/null || true' EXIT
+          curl --retry 8 --retry-connrefused --retry-delay 1 --silent --show-error --fail \
+            http://127.0.0.1:4173/ -o "$RUNNER_TEMP/preview.html"
+          cmp dist/index.html "$RUNNER_TEMP/preview.html"
+          echo "PASS npm start served the exact build output"
       - name: Provide Chinese fonts for Chrome screenshots
         run: |
           if [ -z "$(fc-list :lang=zh family)" ]; then

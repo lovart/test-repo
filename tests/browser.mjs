@@ -54,6 +54,23 @@ try {
   const original = await css();
   assert.match(original, /132deg/);
   await capture(page, 'desktop');
+  const box = await page.locator('#preview').boundingBox();
+  const cx = box.x + box.width / 2, cy = box.y + box.height / 2;
+  const drag = async (index, x, y) => {
+    const dot = await page.locator('#axis i').nth(index).boundingBox();
+    await page.mouse.move(dot.x + dot.width / 2, dot.y + dot.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(x, y, { steps: 10 });
+    await page.mouse.up();
+  };
+  await drag(2, cx + 125, cy);
+  assert.equal(await page.locator('#angle').inputValue(), '90');
+  await drag(1, cx, cy);
+  assert.equal(await page.locator('#mid').inputValue(), '50');
+  await drag(0, cx, cy + 120);
+  assert.equal(await page.locator('#angle').inputValue(), '0');
+  console.log('PASS all three drag handles update the matching sliders');
+
   await page.locator('#presets button').nth(1).click();
   assert.match(await css(), /42deg/);
   assert.equal(await page.locator('#name').innerText(), '潮汐');

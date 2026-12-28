@@ -30,10 +30,13 @@ export function gradientCss(g: Gradient): string {
 // CSS zero points up. Project the rectangle onto that axis to find the
 // two endpoints, so SVG and CSS agree even at angles off the diagonal.
 export function axis(angle: number, width: number, height: number) {
-  const rad = angle * Math.PI / 180;
+  const rad = (angle % 360) * Math.PI / 180;
   const x = Math.sin(rad), y = -Math.cos(rad);
   const half = (Math.abs(width * x) + Math.abs(height * y)) / 2;
-  const round = (n: number) => Number(n.toFixed(5));
+  const round = (n: number) => {
+    const value = Number(n.toFixed(5));
+    return Object.is(value, -0) ? 0 : value;
+  };
   return {
     x1: round(width / 2 - x * half), y1: round(height / 2 - y * half),
     x2: round(width / 2 + x * half), y2: round(height / 2 + y * half)
